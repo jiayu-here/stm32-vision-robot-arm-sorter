@@ -1,0 +1,34 @@
+name: Feature request
+description: Propose a focused improvement to the application, firmware, hardware reference design, or documentation.
+title: "[Feature]: "
+labels:
+  - enhancement
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the concrete limitation or use case.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Explain the smallest useful behavior change and how it would be controlled or configured.
+    validations:
+      required: true
+  - type: textarea
+    id: safety
+    attributes:
+      label: Hardware and safety impact
+      description: Note changes to pins, power, servo limits, workspace, E-stop behavior, force thresholds, or protocol compatibility.
+    validations:
+      required: true
+  - type: textarea
+    id: verification
+    attributes:
+      label: Suggested verification
+      description: Describe automated tests, build checks, or real-hardware acceptance steps.
+    validations:
+      required: true

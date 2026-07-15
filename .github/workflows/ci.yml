@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python-tests:
+    name: Python tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: pc_app/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r pc_app/requirements.txt
+
+      - name: Run automated tests
+        working-directory: pc_app
+        run: python run_tests.py
+
+  firmware-build:
+    name: Firmware build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install ARM GNU Toolchain and Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y gcc-arm-none-eabi libnewlib-arm-none-eabi ninja-build
+
+      - name: Configure firmware
+        run: >-
+          cmake -S firmware -B firmware/build-ci -G Ninja
+          -DCMAKE_TOOLCHAIN_FILE="$GITHUB_WORKSPACE/firmware/cmake/arm-none-eabi.cmake"
+          -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build firmware
+        run: cmake --build firmware/build-ci --parallel
+
+      - name: Upload firmware artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: robot-arm-f103-firmware
+          if-no-files-found: error
+          path: |
+            firmware/build-ci/robot_arm_f103.elf
+            firmware/build-ci/robot_arm_f103.hex
+            firmware/build-ci/robot_arm_f103.bin
+            firmware/build-ci/robot_arm_f103.map

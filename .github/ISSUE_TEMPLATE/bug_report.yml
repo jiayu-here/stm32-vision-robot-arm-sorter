@@ -1,0 +1,58 @@
+name: Bug report
+description: Report a reproducible problem in simulation, the PC application, firmware, or documentation.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for reporting a problem. Do not include passwords, private serial numbers, or other sensitive data.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - PC application or simulation
+        - Computer vision or calibration
+        - Serial protocol
+        - STM32 firmware or build
+        - Wiring or physical hardware
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+      description: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction steps
+      placeholder: Include the exact command, control mode, and sequence of actions.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment and hardware
+      description: Include OS, Python version, board, camera, power supply, servos, wiring, and COM port where relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Paste complete error output or attach useful images. Remove personal information first.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Pre-submission checks
+      options:
+        - label: I read the operating and troubleshooting documentation.
+          required: true
+        - label: I stated whether this occurs in simulation, on hardware, or both.
+          required: true

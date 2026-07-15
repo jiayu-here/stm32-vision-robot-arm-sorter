@@ -1,0 +1,22 @@
+{
+  "camera_index": 0,
+  "frame_width": 640,
+  "frame_height": 480,
+  "serial_port": "",
+  "baud_rate": 115200,
+  "pressure_threshold": 1800,
+  "max_pick_retries": 2,
+  "workspace_mm": {
+    "x_min": 80,
+    "x_max": 270,
+    "y_min": -160,
+    "y_max": 160,
+    "z_pick": 15,
+    "z_safe": 80
+  },
+  "bin_positions_mm": {
+    "RED": [100, -140, 35],
+    "BLUE": [180, -140, 35],
+    "YELLOW": [260, -140, 35]
+  }
+}

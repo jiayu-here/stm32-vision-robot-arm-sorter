@@ -1,0 +1,2 @@
+   text	   data	    bss	    dec	    hex	filename
+  34388	    188	   9952	  44528	   adf0	robot_arm_f103.elf
